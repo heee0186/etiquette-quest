@@ -4402,3 +4402,226 @@ select:focus-visible {
   transform: none;
   box-shadow: none;
 }
+
+
+/* ==========================================================
+   2.12 또렷하게: 중요한 건 확실히 크고 굵게
+   - 크기 단계: 큰 숫자 56~64 / 헤드라인 38 / 카드 제목 24 / 강조 문장 22 / 본문 15~16 / 보조 13
+   - 굵기 단계: 900(제목·숫자) / 800(강조) / 500(본문)
+   ========================================================== */
+:root { --content: 1040px; }
+#homeView, #adventureView { max-width: var(--content); }
+
+/* 상단 바 */
+.brand-copy h1 { font-size: 24px; font-weight: 900; letter-spacing: -.035em; }
+
+/* 홈 머리 카드 */
+.hero h1 { font-size: 40px; font-weight: 900; letter-spacing: -.045em; line-height: 1.22; }
+.hero p { font-size: 16px; }
+.goal-card {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border: 0;
+  border-left: 6px solid var(--navy);
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  background: var(--soft);
+}
+.goal-label { color: var(--navy); font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.goal-card strong { display: block; margin-top: 4px; font-size: 24px; font-weight: 900; letter-spacing: -.03em; line-height: 1.35; }
+
+/* 카드 제목: 모두 24px·900 */
+.pocket-title,
+.used-places-title,
+.bus-head h2,
+.adventure-command-card h2,
+.backpack-head h3,
+.praise-board-head h3,
+.promise-card .praise-board-head h3,
+.castle-shop-head h3 {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -.035em;
+}
+.used-places-title { font-size: 18px; }
+
+/* 홈: 연료통 숫자 */
+.metric strong { font-size: 60px; font-weight: 900; letter-spacing: -.05em; line-height: 1.05; color: var(--navy); }
+.metric strong span + span { font-size: 24px; font-weight: 800; margin-left: 3px; }
+.metric.used strong { font-size: 32px; font-weight: 800; color: var(--muted); }
+.metric.used strong span + span { font-size: 16px; }
+.metric small, .metric.used small { font-size: 14px; font-weight: 800; color: var(--ink); }
+.metric.used small { color: var(--muted); }
+.fuel-moves {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #e6f6ec;
+  color: #1f7a4d !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+}
+.target-prize b { font-size: 18px; font-weight: 900; }
+
+/* 모험 지도: 오늘의 모험 */
+.adventure-command-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; }
+.adventure-command-card p { font-size: 16px; line-height: 1.7; }
+.adventure-command-card p b { color: var(--ink); font-weight: 900; }
+.command-balance {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 800;
+}
+.command-balance strong { font-size: 56px; font-weight: 900; letter-spacing: -.05em; color: var(--navy); line-height: 1; }
+.move-main-btn { min-height: 64px; font-size: 21px !important; font-weight: 900 !important; letter-spacing: -.02em; }
+.coupon-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border: 2px dashed #e0b43a;
+  border-radius: var(--r-md);
+  background: #fff8df;
+  color: #6b4d00;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.coupon-btn:hover { background: #fff1c2; }
+.coupon-btn-icon { font-size: 28px; line-height: 1; }
+.coupon-btn b { display: block; font-size: 18px; font-weight: 900; }
+.coupon-btn small { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: #8a6a1a; }
+
+/* 모험 배낭: 크게 */
+.adventure-backpack-card { padding: 24px; }
+.backpack-head { gap: 14px; }
+.backpack-icon { width: 72px !important; height: 72px !important; border-radius: 18px !important; }
+.backpack-icon .app-icon { width: 56px !important; height: 56px !important; }
+.backpack-head h3 { font-size: 28px !important; }
+.backpack-location { padding: 14px 16px; }
+.backpack-location b { font-size: 22px; font-weight: 900; letter-spacing: -.03em; color: var(--ink); }
+.backpack-location span { margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.backpack-items { display: block; margin-top: 14px; }
+.bp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.bp-tile {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  grid-template-areas: "icon name qty" "icon label qty";
+  align-items: center;
+  column-gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+}
+button.bp-tile { cursor: pointer; }
+button.bp-tile:hover:not(:disabled) { border-color: var(--navy); background: var(--soft); }
+.bp-tile:disabled { opacity: 1; cursor: default; }
+.bp-tile.active { background: #eef7f1; border-color: #bfe3cc; }
+.bp-icon { grid-area: icon; font-size: 32px; line-height: 1; display: grid; place-items: center; }
+.bp-icon .app-icon { width: 40px; height: 40px; }
+.bp-name { grid-area: name; font-size: 16px; font-weight: 900; letter-spacing: -.02em; }
+.bp-label { grid-area: label; font-size: 12px; font-weight: 700; color: var(--muted); }
+.bp-qty { grid-area: qty; font-size: 30px; font-weight: 900; letter-spacing: -.04em; color: var(--navy); }
+.bp-qty small { font-size: 14px; font-weight: 800; margin-left: 1px; }
+.bp-key { background: #fff8df; border-color: #f0d27a; }
+.bp-key .bp-qty { color: #a86b00; }
+.bp-key.empty { background: #fafbfc; border-color: var(--line); }
+.bp-key.empty .bp-qty { color: #9aa5b5; }
+.bp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bp-chips .backpack-chip { font-size: 14px; font-weight: 800; padding: 8px 12px; }
+
+/* 쿠폰 입력창 */
+.coupon-ticket {
+  padding: 22px 20px;
+  border: 2px dashed #e0b43a;
+  border-radius: 16px;
+  background: #fff8df;
+  text-align: center;
+}
+.coupon-title { font-size: 22px; font-weight: 900; color: #4a3600; letter-spacing: -.03em; }
+.coupon-sub { margin-top: 6px; font-size: 14px; font-weight: 600; color: #8a6a1a; }
+.coupon-input {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 12px;
+  border: 2px solid #e0b43a;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.coupon-input::placeholder { color: #d2c08a; font-weight: 700; letter-spacing: .06em; text-transform: none; font-size: 20px; }
+.coupon-input:focus { outline: 3px solid #f6d77a; border-color: #c99a1a; }
+.coupon-result { min-height: 28px; margin-top: 12px; font-size: 18px; font-weight: 900; }
+.coupon-result.ok { color: #1f7a4d; }
+.coupon-result.bad { color: #c0392b; font-size: 15px; }
+.coupon-ticket.shake { animation: couponShake .4s; }
+@keyframes couponShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+.coupon-key-count { margin-top: 12px; font-size: 16px; }
+.coupon-key-count b { font-size: 24px; font-weight: 900; color: #a86b00; }
+
+/* 선생님: 쿠폰 목록 */
+.coupon-list { display: grid; gap: 8px; }
+.coupon-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+}
+.coupon-row .coupon-code { font-size: 20px; font-weight: 900; letter-spacing: .08em; color: var(--navy); }
+.coupon-row .coupon-memo { color: var(--muted); font-size: 14px; }
+.coupon-row .coupon-state { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.coupon-row .coupon-state b { color: #1f7a4d; }
+.coupon-row.used { background: #f6f7f9; }
+.coupon-row.used .coupon-code { color: #9aa5b5; text-decoration: line-through; }
+
+/* 모험 지도: 제목·장소 이름·현재 이동 */
+.quest-title { font-size: 30px !important; font-weight: 900 !important; letter-spacing: -.04em; }
+.quest-status strong { font-size: 38px !important; font-weight: 900 !important; letter-spacing: -.04em; }
+.level-name { font-size: 18px !important; font-weight: 900 !important; letter-spacing: -.03em; }
+.level-status { font-size: 13px !important; font-weight: 900 !important; }
+
+/* 칭찬함 쪽지 글씨 */
+.praise-note p { font-size: 16px; font-weight: 700; }
+
+@media (max-width: 720px) {
+  .brand-copy h1 { font-size: 19px; }
+  .hero h1 { font-size: 28px; }
+  .goal-card strong { font-size: 19px; }
+  .pocket-title, .bus-head h2, .adventure-command-card h2, .backpack-head h3, .praise-board-head h3 { font-size: 21px; }
+  .backpack-head h3 { font-size: 23px !important; }
+  .metric strong { font-size: 46px; }
+  .metric.used strong { font-size: 26px; }
+  .command-balance strong { font-size: 44px; }
+  .move-main-btn { min-height: 58px; font-size: 19px !important; }
+  .adventure-command-row { grid-template-columns: 1fr; }
+  .bp-grid { grid-template-columns: 1fr; }
+  .backpack-icon { width: 56px !important; height: 56px !important; }
+  .backpack-icon .app-icon { width: 44px !important; height: 44px !important; }
+  .coupon-input { font-size: 24px; }
+  .quest-title { font-size: 23px !important; }
+  .quest-status strong { font-size: 28px !important; }
+  .level-name { font-size: 15px !important; }
+  .coupon-row { grid-template-columns: 1fr auto; }
+  .coupon-row .coupon-memo, .coupon-row .coupon-state { grid-column: 1 / -1; }
+}

@@ -226,6 +226,8 @@
             bonusDays: {},
             // 실천의 성에서 정한 우리 반 예절 약속
             promises: [],
+            // 열쇠 쿠폰: 선생님이 만든 코드 { id, code, memo, createdAt, usedAt }
+            coupons: [],
             bank: { earned: 0, used: 0, temp: 0, usage: [] }, adventure: { step: 0, pendingMerchantDistance: 0, merchantPending: false, forkPending: false, slowNextMove: false, carryingChest: false, mapArmed: false, previewEvent: '', compassArmed: false, featherMoves: 0, inventory: { key: 0, map: 0, free: 0, telescope: 0, compass: 0, feather: 0 } },
             students: Array.from({ length: 8 }, (_, i) => ({ id: 's' + (i + 1), name: names[i], pin: '1234', color: COLORS[i], seat: i + 1, active: true, records: 0, badges: [], pendingBadges: [], submittedToday: false })),
             records: [], date: today()
@@ -243,6 +245,7 @@
         if (x.settings.quizzes !== null && (typeof x.settings.quizzes !== 'object' || Array.isArray(x.settings.quizzes)))
             x.settings.quizzes = null;
         x.bonusDays = x.bonusDays && typeof x.bonusDays === 'object' && !Array.isArray(x.bonusDays) ? x.bonusDays : {};
+        x.coupons = Array.isArray(x.coupons) ? x.coupons.filter(c => c && c.id && c.code) : [];
         x.promises = Array.isArray(x.promises) ? x.promises.map(p => String(p ?? '').trim()).filter(Boolean) : [];
         if (!rawSettings.eventProbabilities && Number.isFinite(Number(rawSettings.eventChance))) {
             const factor = Math.max(0, Number(rawSettings.eventChance)) / 55;
@@ -1152,9 +1155,6 @@
         $('currentLocationText').textContent = `현재 위치 · ${STAGES[idx].name}`;
         const next = STAGES[idx + 1];
         $('nextLocationText').textContent = next ? `다음 장소 · ${next.name}까지 ${Math.max(0, next.step - state.adventure.step)}칸` : '모든 지역을 완료했어요!';
-        const keyBtn = $('getTodayKey');
-        if (keyBtn)
-            keyBtn.innerHTML = `${iconHTML('key', 'xs')} 열쇠 지급`;
         const segHost = $('routeSegments');
         if (segHost)
             segHost.innerHTML = STAGES.slice(1, -1).map(st => `<span class="route-seg" style="left:${(st.step / maxStep) * 100}%"></span>`).join('');
@@ -1182,21 +1182,22 @@
                 disabled = state.adventure.featherMoves > 0;
                 label = state.adventure.featherMoves > 0 ? `할인 ${state.adventure.featherMoves}회` : '3회 할인';
             }
-            items.push(`<button class="backpack-item-btn${disabled ? ' active' : ''}" data-backpack-use="${it.key}" ${disabled ? 'disabled' : ''} title="${esc(it.desc)}">${it.icon} ${it.name} <b>${qty}</b><span>· ${label}</span></button>`);
+            items.push(`<button class="bp-tile${disabled ? ' active' : ''}" data-backpack-use="${it.key}" ${disabled ? 'disabled' : ''} title="${esc(it.desc)}"><span class="bp-icon">${it.icon}</span><span class="bp-name">${it.name}</span><span class="bp-qty">${qty}<small>개</small></span><span class="bp-label">${label}</span></button>`);
         });
-        if (keyCount() > 0)
-            items.push(`<span class="backpack-chip backpack-key-chip">${iconHTML('key', 'xs')} 탐험 열쇠 <b>${keyCount()}개</b></span>`);
+        // 탐험 열쇠는 늘 보여줘요 (쿠폰으로 받아요)
+        items.unshift(`<div class="bp-tile bp-key${keyCount() ? '' : ' empty'}"><span class="bp-icon">${iconHTML('key', 'md')}</span><span class="bp-name">탐험 열쇠</span><span class="bp-qty">${keyCount()}<small>개</small></span><span class="bp-label">${keyCount() ? '보물상자를 열 수 있어요' : '쿠폰으로 받을 수 있어요'}</span></div>`);
+        const chips = [];
         if (state.adventure.carryingChest)
-            items.push(`<span class="backpack-chip chest-carry-inv">${iconHTML('chest', 'xs')} 상자 운반 중</span>`);
+            chips.push(`<span class="backpack-chip chest-carry-inv">${iconHTML('chest', 'xs')} 보물상자 운반 중</span>`);
         if (state.adventure.mapArmed)
-            items.push(`<span class="backpack-chip active-item-chip">🗺️ 다음 선택의 길 지도 준비</span>`);
+            chips.push(`<span class="backpack-chip active-item-chip">🗺️ 다음 선택의 길 지도 준비</span>`);
         if (state.adventure.previewEvent)
-            items.push(`<span class="backpack-chip active-item-chip">${iconHTML('telescope', 'xs')} 다음 이벤트 · ${eventLabel(state.adventure.previewEvent)}</span>`);
+            chips.push(`<span class="backpack-chip active-item-chip">${iconHTML('telescope', 'xs')} 다음 이벤트 · ${eventLabel(state.adventure.previewEvent)}</span>`);
         if (state.adventure.compassArmed)
-            items.push(`<span class="backpack-chip active-item-chip">🧭 보물 나침반 작동 중</span>`);
+            chips.push(`<span class="backpack-chip active-item-chip">🧭 보물 나침반 작동 중</span>`);
         if (state.adventure.featherMoves > 0)
-            items.push(`<span class="backpack-chip active-item-chip">🪶 할인 ${state.adventure.featherMoves}회 남음</span>`);
-        $('backpackItems').innerHTML = items.length ? items.join('') : '<div class="backpack-empty">아직 배낭에 들어온 아이템이 없어요.</div>';
+            chips.push(`<span class="backpack-chip active-item-chip">🪶 할인 ${state.adventure.featherMoves}회 남음</span>`);
+        $('backpackItems').innerHTML = `<div class="bp-grid">${items.join('')}</div>${chips.length ? `<div class="bp-chips">${chips.join('')}</div>` : ''}`;
         setTimeout(() => document.querySelectorAll('[data-backpack-use]').forEach(b => { b.onclick = () => useBackpackItem(b.dataset.backpackUse); }), 0);
         $('levelGrid').innerHTML = STAGES.map((st, i) => { const finalDone = i === STAGES.length - 1 && state.adventure.step >= st.step; const done = state.adventure.step >= st.step && (i < idx || finalDone); const current = i === idx && !done; const cls = done ? 'done' : current ? 'current' : 'locked'; const badge = done ? '<div class="lock-badge done-badge">✦</div>' : current ? '<div class="lock-badge pending-badge"></div>' : '<div class="lock-badge locked-badge">🔒</div>'; return `<div class="level-card ${cls}">${badge}<div class="level-scene">${stageScene(st.key)}</div><div class="level-info"><div class="level-no">STAGE ${String(i + 1).padStart(2, '0')}</div><div class="level-name">${st.name}</div><div class="level-status">${done ? '완료' : current ? '현재 위치' : '잠김'}</div></div></div>`; }).join('');
         const cost = currentMoveCost();
@@ -1842,7 +1843,11 @@
         toast(`음료수를 사려면 ${cost}P가 필요해요.`);
         return;
     } spendPoints(cost, '🥤', '생활형 이벤트', '자판기 음료수'); save(); renderAll(); showEventPopup('🥤', '시원하다!', `우리 반은 버스를 잠시 세우고 음료수를 마셨어요.<br><b>${cost}P를 사용했습니다.</b>`, eventOkButton('다시 출발')); bindEventOk(); }
-    $('getTodayKey').onclick = () => { pinMode = 'teacherKey'; $('teacherPinInput').value = ''; modal('teacherLockModal', true); };
+    $('couponBtn').onclick = openCouponModal;
+    $('couponConfirm').onclick = redeemCoupon;
+    $('couponInput').addEventListener('keydown', e => { if (e.key === 'Enter')
+        redeemCoupon(); });
+    $('couponInput').addEventListener('input', () => { $('couponResult').textContent = ''; $('couponResult').className = 'coupon-result'; });
     // ============================================================
     // 13. 교사 설정 화면
     // ============================================================
@@ -1877,6 +1882,7 @@
         quizBonusDraft = null;
         quizDraft = JSON.parse(JSON.stringify(Object.fromEntries(STAGES.slice(1).map(st => [st.key, quizBank(st.key)]))));
         renderQuizEditor();
+        renderCouponTab();
         bindTeacher();
         renderRecordRows();
     }
@@ -1901,6 +1907,95 @@
                 qz.explain = document.querySelector(`[data-qz-e="${id}"]`)?.value ?? '';
             });
         });
+    }
+    // ============================================================
+    // 13-2. 열쇠 쿠폰 (선생님이 코드를 만들고, 학생 화면에서 입력하면 열쇠 1개)
+    // ============================================================
+    // 헷갈리기 쉬운 글자(0·O·1·I·L)는 빼고 만들어요
+    const COUPON_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    // 비교할 때는 띄어쓰기·하이픈·대소문자를 무시해요 (k7m q3p = K7M-Q3P)
+    const couponKey = s => String(s ?? '').replace(/[\s\-_]/g, '').toUpperCase();
+    function makeCouponCode() {
+        for (let tries = 0; tries < 50; tries++) {
+            let c = '';
+            for (let i = 0; i < 6; i++)
+                c += COUPON_CHARS[Math.floor(Math.random() * COUPON_CHARS.length)];
+            const code = c.slice(0, 3) + '-' + c.slice(3);
+            if (!state.coupons.some(x => couponKey(x.code) === couponKey(code)))
+                return code;
+        }
+        return 'KEY-' + Date.now().toString(36).slice(-4).toUpperCase();
+    }
+    function giveKey(title, message) {
+        state.adventure.inventory.key = keyCount() + 1;
+        save();
+        renderAll();
+        const chestPart = state.adventure.carryingChest ? `<br>버스에 실어 둔 <b>보물상자를 지금 열 수 있어요.</b>` : '';
+        const buttons = state.adventure.carryingChest ? `<button class="primary" id="openCarriedChestBtn">${iconHTML('chest', 'xs')} 지금 상자 열기</button><button class="secondary" id="laterChestBtn">조금 있다 열기</button>` : eventOkButton('좋아요!');
+        showEventPopup(iconHTML('key', 'lg'), title, `${message}<div class="coupon-key-count">지금 가진 탐험 열쇠 <b>${keyCount()}개</b></div>${chestPart}`, buttons);
+        setTimeout(() => {
+            if (state.adventure.carryingChest) {
+                $('openCarriedChestBtn').onclick = openChest;
+                $('laterChestBtn').onclick = closeEventPopup;
+            }
+            else
+                bindEventOk();
+        }, 0);
+        fireStageCelebration();
+    }
+    function openCouponModal() {
+        $('couponInput').value = '';
+        $('couponResult').textContent = '';
+        $('couponResult').className = 'coupon-result';
+        modal('couponModal', true);
+        setTimeout(() => $('couponInput').focus(), 80);
+    }
+    function redeemCoupon() {
+        const typed = couponKey($('couponInput').value), res = $('couponResult');
+        const fail = msg => { res.textContent = msg; res.className = 'coupon-result bad'; const card = document.querySelector('.coupon-ticket'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); };
+        if (!typed)
+            return fail('코드를 입력해 주세요.');
+        const found = state.coupons.find(c => couponKey(c.code) === typed);
+        if (!found)
+            return fail('쿠폰 번호가 맞지 않아요. 다시 확인해 주세요.');
+        if (found.usedAt)
+            return fail(`이미 사용한 쿠폰이에요. (${new Date(found.usedAt).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' })} 사용)`);
+        found.usedAt = new Date().toISOString();
+        res.textContent = '쿠폰 번호 일치!';
+        res.className = 'coupon-result ok';
+        setTimeout(() => {
+            modal('couponModal', false);
+            giveKey('쿠폰 번호 일치!', `수업을 열심히 들은 우리 반에게<br><b>탐험 열쇠 1개가 지급되었습니다.</b>`);
+        }, 650);
+    }
+    function renderCouponTab() {
+        const box = $('teacherCoupon');
+        if (!box)
+            return;
+        const list = [...state.coupons].sort((a, b) => (a.usedAt ? 1 : 0) - (b.usedAt ? 1 : 0) || String(b.createdAt).localeCompare(String(a.createdAt)));
+        const unused = list.filter(c => !c.usedAt).length;
+        const rows = list.length ? list.map(c => `<div class="coupon-row${c.usedAt ? ' used' : ''}"><div class="coupon-code">${esc(c.code)}</div><div class="coupon-memo">${esc(c.memo || '')}</div><div class="coupon-state">${c.usedAt ? `사용됨 · ${new Date(c.usedAt).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '<b>사용 전</b>'}</div><button class="danger small-btn" type="button" data-coupon-del="${c.id}">삭제</button></div>`).join('') : '<div class="backpack-empty">아직 만든 쿠폰이 없어요.</div>';
+        box.innerHTML = `<div class="admin-card"><h3>🎟️ 열쇠 쿠폰</h3><p class="admin-sub">수업을 잘 들었을 때 학생들에게 쿠폰 번호를 알려 주세요. 모험 지도 화면의 <b>'열쇠 쿠폰 입력'</b>에 넣으면 탐험 열쇠 1개가 지급돼요. 쿠폰 1장은 한 번만 쓸 수 있어요. 띄어쓰기·하이픈·대소문자는 구분하지 않아요.</p><div class="form-grid coupon-make"><div class="field"><label>쿠폰 번호 (비워 두면 자동으로 만들어요)</label><input id="newCouponCode" maxlength="20" placeholder="예: 경청왕, K7M-Q3P"></div><div class="field"><label>메모 (선택)</label><input id="newCouponMemo" maxlength="30" placeholder="예: 1월 7일 2교시"></div></div><div class="actions"><button class="primary" id="makeCoupon" type="button">쿠폰 만들기</button><button class="secondary" id="directKey" type="button">🔑 쿠폰 없이 열쇠 바로 지급</button></div></div><div class="admin-card"><h3>쿠폰 목록 <small class="quiz-stage-count">사용 전 ${unused}장 · 전체 ${list.length}장</small></h3><div class="coupon-list">${rows}</div></div>`;
+        $('makeCoupon').onclick = () => {
+            let code = $('newCouponCode').value.trim();
+            if (code && !couponKey(code)) {
+                toast('쿠폰 번호에 글자나 숫자를 넣어 주세요.');
+                return;
+            }
+            if (code && state.coupons.some(c => couponKey(c.code) === couponKey(code))) {
+                toast('같은 번호의 쿠폰이 이미 있어요.');
+                return;
+            }
+            code = code || makeCouponCode();
+            state.coupons.push({ id: 'c' + Date.now() + Math.random().toString(36).slice(2, 6), code, memo: $('newCouponMemo').value.trim(), createdAt: new Date().toISOString(), usedAt: null });
+            save();
+            renderCouponTab();
+            toast(`쿠폰 ${code}을(를) 만들었어요.`);
+        };
+        $('directKey').onclick = () => { if (!confirm('쿠폰 없이 탐험 열쇠 1개를 바로 지급할까요?'))
+            return; giveKey('탐험 열쇠를 얻었다!', '선생님이 탐험 열쇠 1개를 지급했어요.'); renderCouponTab(); };
+        box.querySelectorAll('[data-coupon-del]').forEach(b => b.onclick = () => { if (!confirm('이 쿠폰을 지울까요?'))
+            return; state.coupons = state.coupons.filter(c => c.id !== b.dataset.couponDel); save(); renderCouponTab(); });
     }
     function renderQuizEditor() {
         const box = $('teacherQuiz');

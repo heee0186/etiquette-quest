@@ -153,6 +153,7 @@
             <div class="adventure-status" id="adventureStatus">모험 버스를 타고 한 칸씩 출발해 볼까요?</div>
             <div class="chest-open-area" id="chestOpenArea"></div>
             <div class="item-action-area" id="itemActionArea"></div>
+            <button class="coupon-btn" id="couponBtn" type="button"><span class="coupon-btn-icon">🎟️</span><span><b>열쇠 쿠폰 입력</b><small>수업 시간에 받은 오늘의 코드를 넣어요</small></span></button>
           </div>
         </div>
 
@@ -166,7 +167,6 @@
             <span id="nextLocationText">다음 장소 · 인사의 숲까지 10칸</span>
           </div>
           <div class="backpack-items" id="backpackItems"></div>
-          <div class="backpack-teacher-action"><button class="secondary compact-key-btn" id="getTodayKey">🔑 열쇠 지급</button></div>
         </div>
       </div>
 
@@ -209,7 +209,7 @@
     <button class="secondary" id="teacherBack" type="button">← 학생 화면으로</button>
   </div>
   <div class="panel teacher-panel-page">
-    <div class="teacher-panel admin-layout"><nav class="teacher-tabs admin-nav"><button class="teacher-tab active" data-teacher-tab="dashboard">오늘 현황</button><button class="teacher-tab" data-teacher-tab="participants">참여자 설정</button><button class="teacher-tab" data-teacher-tab="settings">목표·상품 설정</button><button class="teacher-tab" data-teacher-tab="bonus">모험 설정</button><button class="teacher-tab" data-teacher-tab="quiz">관문 퀴즈</button><button class="teacher-tab" data-teacher-tab="records">전체 기록</button><button class="teacher-tab" data-teacher-tab="badges">배지 지급</button><button class="teacher-tab" data-teacher-tab="backup">백업·복구</button><button class="teacher-tab" data-teacher-tab="report">퇴소식 요약</button></nav><div class="admin-content"><div id="teacherDashboard" class="teacher-section active"></div><div id="teacherParticipants" class="teacher-section"></div><div id="teacherSettings" class="teacher-section"></div><div id="teacherBonus" class="teacher-section"></div><div id="teacherQuiz" class="teacher-section"></div><div id="teacherRecords" class="teacher-section"></div><div id="teacherBadges" class="teacher-section"></div><div id="teacherBackup" class="teacher-section"></div><div id="teacherReport" class="teacher-section"></div></div>
+    <div class="teacher-panel admin-layout"><nav class="teacher-tabs admin-nav"><button class="teacher-tab active" data-teacher-tab="dashboard">오늘 현황</button><button class="teacher-tab" data-teacher-tab="participants">참여자 설정</button><button class="teacher-tab" data-teacher-tab="settings">목표·상품 설정</button><button class="teacher-tab" data-teacher-tab="bonus">모험 설정</button><button class="teacher-tab" data-teacher-tab="quiz">관문 퀴즈</button><button class="teacher-tab" data-teacher-tab="coupon">열쇠 쿠폰</button><button class="teacher-tab" data-teacher-tab="records">전체 기록</button><button class="teacher-tab" data-teacher-tab="badges">배지 지급</button><button class="teacher-tab" data-teacher-tab="backup">백업·복구</button><button class="teacher-tab" data-teacher-tab="report">퇴소식 요약</button></nav><div class="admin-content"><div id="teacherDashboard" class="teacher-section active"></div><div id="teacherParticipants" class="teacher-section"></div><div id="teacherSettings" class="teacher-section"></div><div id="teacherBonus" class="teacher-section"></div><div id="teacherQuiz" class="teacher-section"></div><div id="teacherCoupon" class="teacher-section"></div><div id="teacherRecords" class="teacher-section"></div><div id="teacherBadges" class="teacher-section"></div><div id="teacherBackup" class="teacher-section"></div><div id="teacherReport" class="teacher-section"></div></div>
   </div>
 </section>
   </main>
@@ -260,6 +260,8 @@
     </div>
   </div>
 </div>
+
+<div class="modal-backdrop hidden" id="couponModal"><div class="modal small coupon-modal"><div class="modal-head"><h2>🎟️ 열쇠 쿠폰</h2><button class="close" data-close="couponModal">×</button></div><div class="modal-body"><div class="coupon-ticket"><div class="coupon-title">오늘의 코드를 입력하세요</div><div class="coupon-sub">수업을 잘 들은 우리 반에게 선생님이 알려 준 코드예요.</div><input id="couponInput" class="coupon-input" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: K7M-Q3P"/><div class="coupon-result" id="couponResult" aria-live="polite"></div></div><div class="pin-actions"><button class="secondary" data-close="couponModal">취소</button><button class="primary" id="couponConfirm">확인</button></div></div></div></div>
 
 <div class="modal-backdrop hidden" id="teacherLockModal"><div class="modal small"><div class="modal-head"><h2>선생님 관리</h2><button class="close" data-close="teacherLockModal">×</button></div><div class="modal-body"><div class="pin-title">관리자 비밀번호</div><div class="pin-sub">학생 화면과 분리된 관리 영역입니다.</div><input id="teacherPinInput" class="pin-input" type="password" maxlength="40" autocomplete="current-password" placeholder=""/><div class="pin-actions"><button class="secondary" data-close="teacherLockModal">취소</button><button class="primary" id="teacherPinConfirm">들어가기</button></div></div></div></div>
 
