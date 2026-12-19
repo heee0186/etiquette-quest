@@ -2209,6 +2209,7 @@
         $('teacherView').classList.toggle('hidden', view !== 'teacher');
         document.querySelector('.main-tabs').classList.toggle('hidden', view === 'teacher');
         $('teacherEntry').classList.toggle('hidden', view === 'teacher');
+        $('couponBtn').classList.toggle('hidden', view !== 'adventure');
         if (view !== 'teacher')
             document.querySelectorAll('.main-tab').forEach(x => x.classList.toggle('active', x.dataset.view === view));
         if (view === 'teacher')
