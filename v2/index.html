@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔔%3C/text%3E%3C/svg%3E">
+<title>중등영학교 예절 실천 · v2 보관본</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">🧭</div><div class="brand-copy"><h1 id="headerTitle">중등영학교 예절 실천</h1><p id="headerSubtitle"></p></div></div>
+    <button class="cloud-pill idle" id="cloudPill" type="button">☁ 연결 확인 중</button>
+    <nav class="main-tabs" aria-label="주요 화면">
+      <button class="main-tab active" data-view="home">홈</button>
+      <button class="main-tab" data-view="adventure">모험 지도</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="homeView">
+      <div class="panel hero">
+        <div class="hero-topline"><div class="day-pill">📅 <span id="dayText">교학 1일차</span></div></div>
+        <h1 id="headlineText">나는 오늘 얼마나 예절을 잘 지켰는가?</h1>
+        <p id="homeDescription">내가 지키고자 했던 예절을 얼마나 잘 실천했는지 돌아보고, 다른 학생의 바른 행동도 발견해 보세요!</p>
+        <div class="goal-card"><span class="goal-label" id="goalLabel">우리의 공동 목표</span><strong id="goalText">식사하기 전에 기도를 꼭 모십니다</strong></div>
+      </div>
+
+      <div class="home-grid">
+        <div class="home-left-stack">
+        <div class="panel bank-summary" id="bankTarget">
+          <h2 class="pocket-title">모험 주머니</h2>
+          <div class="pocket-image-wrap pocket-bounce-scene" aria-label="우리 반 모험 주머니">
+            <div class="pocket-shadow" aria-hidden="true"></div>
+            <img class="pocket-bag" alt="별 배지가 달린 모험 주머니" src="../images/pocket-bag.png">
+            <img class="pocket-grass" alt="" aria-hidden="true" src="../images/pocket-grass.png">
+          </div>
+          <div class="numbers">
+            <div class="metric"><small id="availableLabel">모은 포인트</small><strong><span id="homeAvailable">0</span><span>P</span></strong></div>
+            <div class="metric used"><small id="usedLabel">사용한 포인트</small><strong><span id="homeUsed">0</span><span>P</span></strong></div>
+          </div>
+          <div class="target-box">
+            <div class="target-prize">🎁 <span id="prizeLabel">완주 보상</span> · <b id="prizeText"></b></div>
+          </div>
+          <div class="bank-note" id="pocketNote">기록으로 모은 포인트는 다음 수업시간에 우리 반이 함께 사용해요.</div>
+        </div>
+
+        <div class="panel used-places-card" id="usedPlacesCard">
+          <h2 class="used-places-title">포인트 사용한 곳</h2>
+          <div class="used-places-box">
+            <div class="used-places-empty" id="usedPlacesList">아직 표시할 사용 내역이 없어요.</div>
+          </div>
+        </div>
+        </div>
+
+        <div class="panel bus-panel">
+          <div class="bus-head"><div><h2 id="busTitle">모험 버스</h2></div><p id="busHint">내 좌석을 눌러 오늘의 기록을 시작해요.</p></div>
+          <div class="bus-stage">
+            <svg class="bus-vector" viewBox="0 0 500 720" aria-hidden="true">
+  <defs>
+    <linearGradient id="busYellow26" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe071"/><stop offset=".5" stop-color="#f7bd3f"/><stop offset="1" stop-color="#dc8c22"/></linearGradient>
+    <linearGradient id="glass26" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9f2fb"/><stop offset="1" stop-color="#72b9d2"/></linearGradient>
+    <linearGradient id="floor26" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4d2cb"/><stop offset=".5" stop-color="#ece9e1"/><stop offset="1" stop-color="#d0cec7"/></linearGradient>
+    <filter id="busShadow26" x="-25%" y="-12%" width="150%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#425a6c" flood-opacity=".22"/></filter>
+  </defs>
+  <g filter="url(#busShadow26)">
+    <!-- wheels -->
+    <rect x="8" y="137" width="27" height="88" rx="13" fill="#222b34"/><rect x="465" y="137" width="27" height="88" rx="13" fill="#222b34"/>
+    <rect x="8" y="492" width="27" height="92" rx="13" fill="#222b34"/><rect x="465" y="492" width="27" height="92" rx="13" fill="#222b34"/>
+    <rect x="14" y="151" width="10" height="60" rx="5" fill="#5e6972"/><rect x="476" y="151" width="10" height="60" rx="5" fill="#5e6972"/>
+    <rect x="14" y="508" width="10" height="60" rx="5" fill="#5e6972"/><rect x="476" y="508" width="10" height="60" rx="5" fill="#5e6972"/>
+    <!-- body -->
+    <rect x="28" y="18" width="444" height="680" rx="78" fill="url(#busYellow26)" stroke="#424851" stroke-width="5"/>
+    <rect x="38" y="30" width="424" height="658" rx="68" fill="none" stroke="#fff0a5" stroke-width="4" opacity=".55"/>
+    <!-- mirrors -->
+    <path d="M31 98 Q6 91 6 116 V153" fill="none" stroke="#242424" stroke-width="7" stroke-linecap="round"/><rect x="0" y="145" width="17" height="35" rx="7" fill="#242424"/>
+    <path d="M469 98 Q494 91 494 116 V153" fill="none" stroke="#242424" stroke-width="7" stroke-linecap="round"/><rect x="483" y="145" width="17" height="35" rx="7" fill="#242424"/>
+    <!-- passenger cabin -->
+    <rect x="56" y="166" width="388" height="432" rx="28" fill="url(#floor26)" stroke="#8e918f" stroke-width="3"/>
+    <!-- front fascia and windshield -->
+    <path d="M65 65 Q250 31 435 65 Q449 69 452 89 L442 163 Q250 133 58 163 L48 89 Q51 69 65 65Z" fill="url(#glass26)" stroke="#4a5c68" stroke-width="4"/>
+    <path d="M58 102 Q250 70 442 102" fill="none" stroke="#eafaff" stroke-width="5" opacity=".58"/>
+    <rect x="84" y="130" width="70" height="52" rx="15" fill="#48545f" stroke="#303941" stroke-width="4"/>
+    <rect x="346" y="130" width="70" height="52" rx="15" fill="#48545f" stroke="#303941" stroke-width="4"/>
+    <circle cx="118" cy="119" r="21" fill="#25313b" stroke="#7a8994" stroke-width="5"/><circle cx="118" cy="119" r="7" fill="#9aa7b0"/>
+    <path d="M118 101 V137 M100 119 H136" stroke="#87949f" stroke-width="4" stroke-linecap="round"/>
+    <!-- destination sign / roof marker -->
+    <rect x="194" y="55" width="112" height="22" rx="9" fill="#2f3a46" opacity=".92"/><rect x="206" y="60" width="88" height="10" rx="5" fill="#ffe472"/>
+    <!-- headlights -->
+    <rect x="67" y="35" width="44" height="15" rx="7" fill="#fff1a3" stroke="#c89322" stroke-width="2"/><rect x="389" y="35" width="44" height="15" rx="7" fill="#fff1a3" stroke="#c89322" stroke-width="2"/>
+    <!-- side window strips -->
+    <g fill="#87c8db" stroke="#55717d" stroke-width="2" opacity=".96">
+      <rect x="40" y="195" width="17" height="70" rx="7"/><rect x="40" y="282" width="17" height="70" rx="7"/><rect x="40" y="369" width="17" height="70" rx="7"/><rect x="40" y="456" width="17" height="55" rx="7"/>
+      <rect x="443" y="195" width="17" height="70" rx="7"/><rect x="443" y="282" width="17" height="70" rx="7"/><rect x="443" y="369" width="17" height="70" rx="7"/><rect x="443" y="456" width="17" height="55" rx="7"/>
+    </g>
+    <path d="M43 205 V250 M446 205 V250" stroke="#dff8ff" stroke-width="4" opacity=".55"/>
+    <!-- rear door / steps -->
+    <rect x="168" y="610" width="164" height="68" rx="18" fill="#d8d7d2" stroke="#72777d" stroke-width="4"/>
+    <rect x="183" y="620" width="134" height="12" rx="6" fill="#b7b8b5"/><rect x="183" y="642" width="134" height="12" rx="6" fill="#aaaead"/>
+    <!-- rear bumper and lights -->
+    <rect x="98" y="681" width="304" height="18" rx="9" fill="#5d646b" opacity=".88"/>
+    <rect x="61" y="662" width="42" height="22" rx="7" fill="#e75a45" stroke="#aa4435" stroke-width="3"/><rect x="397" y="662" width="42" height="22" rx="7" fill="#e75a45" stroke="#aa4435" stroke-width="3"/>
+    <rect x="108" y="665" width="28" height="16" rx="6" fill="#ffd86d"/><rect x="364" y="665" width="28" height="16" rx="6" fill="#ffd86d"/>
+    <!-- body side rails -->
+    <path d="M40 176 V594 M460 176 V594" stroke="#9a641f" stroke-width="5" opacity=".45"/>
+  </g>
+</svg>
+            <div class="bus-overlay" id="busCabin"></div>
+          </div>
+          <div class="bus-legend"><span class="tiny-status"><i class="status-dot done"></i> 오늘 기록 완료</span><span id="submitCountText">0명 / 8명</span></div>
+          <div class="all-bonus-hint hidden" id="allBonusText"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adventureView" class="hidden">
+      <div class="adventure-top adventure-command-row">
+        <div class="panel adventure-command-card">
+          <div class="adventure-command-copy">
+            <div class="adventure-command-kicker">TODAY'S ADVENTURE</div>
+            <h2>오늘의 모험</h2>
+            <p><b><span id="baseMoveCostText">10</span>P를 사용하면 모험 버스가 1칸 이동</b>합니다. <br> 모험 중 다양한 이벤트를 만날 수 있어요 <br> 모은 포인트로 버스 모험을 떠나볼까요?</p>
+            <div class="command-balance">사용 가능 <strong><span id="adventureAvailable">0</span>P</strong></div>
+          </div>
+          <div class="move-action-wrap command-action">
+            <button class="primary move-main-btn" id="moveBtn">🚌 10P 사용 · 1칸 이동</button>
+            <div class="adventure-status" id="adventureStatus">모험 버스를 타고 한 칸씩 출발해 볼까요?</div>
+            <div class="chest-open-area" id="chestOpenArea"></div>
+            <div class="item-action-area" id="itemActionArea"></div>
+          </div>
+        </div>
+
+        <div class="panel adventure-backpack-card">
+          <div class="backpack-head">
+            <div class="backpack-icon"><img src="../images/icon-backpack.png" alt="" class="app-icon"></div>
+            <div><div class="backpack-kicker">ADVENTURE BAG</div><h3>모험 배낭</h3></div>
+          </div>
+          <div class="backpack-location">
+            <b id="currentLocationText">현재 위치 · 출발지</b>
+            <span id="nextLocationText">다음 장소 · 인사의 숲까지 10칸</span>
+          </div>
+          <div class="backpack-items" id="backpackItems"></div>
+          <div class="backpack-teacher-action"><button class="secondary compact-key-btn" id="getTodayKey">🔑 열쇠 지급</button></div>
+        </div>
+      </div>
+
+      <div class="journey panel">
+        <div class="quest-route">
+          <div class="quest-hud"><div><div class="quest-kicker">CLASS QUEST MAP</div><div class="quest-title">예절 실천 모험</div><div class="quest-sub">모은 포인트로 우리 반 모험 버스를 움직여 다음 장소로 향해요.</div></div><div class="quest-status"><small>현재 이동</small><strong><span id="stepCount">0</span>칸</strong></div></div>
+          <div class="route-bar-wrap"><div class="route-meta"><span id="routeMetaLeft">출발지</span><span id="routeMetaRight">0 / 50칸</span></div><div class="route-bar-shell"><div class="route-bar" id="routeBar"><div class="route-fill" id="routeFill"></div><div class="route-segments" id="routeSegments"></div><div class="route-orb" id="routeOrb"></div></div></div></div>
+          <div class="level-grid" id="levelGrid"></div>
+        </div>
+      </div>
+
+      <div class="panel praise-board-card" id="praiseBoard">
+        <div class="praise-board-head">
+          <div><div class="praise-kicker">PRAISE NOTES</div><h3><span id="praiseBoardTitle">칭찬 쪽지함</span> <small class="praise-total" id="praiseTotal">0장</small></h3><p id="praiseBoardDesc"></p></div>
+          <select id="praiseDateFilter" class="praise-filter" aria-label="쪽지 기간"></select>
+        </div>
+        <div class="praise-list" id="praiseList"></div>
+      </div>
+
+      <div class="panel promise-card hidden" id="promiseCard">
+        <div class="praise-board-head">
+          <div><div class="praise-kicker">OUR PROMISE</div><h3 id="promiseTitle">우리 반 예절 약속</h3></div>
+          <button class="secondary" id="promiseEdit" type="button">약속 정하기</button>
+        </div>
+        <div id="promiseBody"></div>
+      </div>
+
+      <div class="panel castle-shop-card hidden" id="castleShopCard">
+        <div class="castle-shop-head">
+          <div><div class="castle-shop-kicker">CASTLE TREASURY</div><h3>성 보물창고</h3><p>실천의 성에 도착한 우리 반만 열 수 있어요. 남은 포인트로 특별한 교환권을 받아 보세요.</p></div>
+          <div class="command-balance">사용 가능 <strong><span id="castleAvailable">0</span>P</strong></div>
+        </div>
+        <div class="merchant-grid castle-grid" id="castleShopGrid"></div>
+      </div>
+
+    </section>
+<section id="teacherView" class="hidden teacher-page">
+  <div class="panel teacher-page-head">
+    <div><h2>선생님 관리</h2><p>학생 화면과 분리된 관리 화면입니다.</p></div>
+    <button class="secondary" id="teacherBack" type="button">← 학생 화면으로</button>
+  </div>
+  <div class="panel teacher-panel-page">
+    <div class="teacher-panel admin-layout"><nav class="teacher-tabs admin-nav"><button class="teacher-tab active" data-teacher-tab="dashboard">오늘 현황</button><button class="teacher-tab" data-teacher-tab="participants">참여자 설정</button><button class="teacher-tab" data-teacher-tab="settings">목표·상품 설정</button><button class="teacher-tab" data-teacher-tab="bonus">모험 설정</button><button class="teacher-tab" data-teacher-tab="quiz">관문 퀴즈</button><button class="teacher-tab" data-teacher-tab="records">전체 기록</button><button class="teacher-tab" data-teacher-tab="badges">배지 지급</button><button class="teacher-tab" data-teacher-tab="backup">백업·복구</button><button class="teacher-tab" data-teacher-tab="report">퇴소식 요약</button></nav><div class="admin-content"><div id="teacherDashboard" class="teacher-section active"></div><div id="teacherParticipants" class="teacher-section"></div><div id="teacherSettings" class="teacher-section"></div><div id="teacherBonus" class="teacher-section"></div><div id="teacherQuiz" class="teacher-section"></div><div id="teacherRecords" class="teacher-section"></div><div id="teacherBadges" class="teacher-section"></div><div id="teacherBackup" class="teacher-section"></div><div id="teacherReport" class="teacher-section"></div></div>
+  </div>
+</section>
+  </main>
+</div>
+
+<button class="teacher-entry" id="teacherEntry" aria-label="선생님 관리">⚙</button>
+<div class="toast" id="toast"></div>
+
+<div class="cloud-gate hidden" id="cloudGate">
+  <div class="cloud-card">
+    <section id="cloudLoginPanel">
+      <div class="cloud-mark">☁️</div>
+      <h2>이 기기 클라우드 연결</h2>
+      <p>교사용 계정으로 이 기기를 <b>처음 한 번만</b> 연결해요. 연결하면 기록이 클라우드에 저장되고, 같은 계정으로 연결한 다른 기기와 함께 보여요.</p>
+      <label class="cloud-field">교사용 이메일<input id="cloudEmail" type="email" inputmode="email" autocomplete="username"></label>
+      <label class="cloud-field">교사용 비밀번호<input id="cloudPassword" type="password" autocomplete="current-password"></label>
+      <button class="primary" id="cloudConnectBtn" type="button">이 기기 연결</button>
+      <div class="cloud-error" id="cloudLoginError" aria-live="polite"></div>
+      <div class="cloud-note">7월 예절 페이지에서 쓰던 교사 계정과 같아요. 학생이 기록할 때마다 로그인하는 화면이 아니에요.</div>
+    </section>
+    <section id="cloudLoadingPanel" class="hidden">
+      <div class="cloud-mark">⏳</div>
+      <h2>클라우드 데이터를 확인하고 있어요</h2>
+    </section>
+    <section id="cloudConflictPanel" class="hidden">
+      <div class="cloud-mark">⚠️</div>
+      <h2>어느 내용을 쓸까요?</h2>
+      <p id="cloudConflictText"></p>
+      <div class="cloud-actions"><button class="primary" id="useCloudBtn" type="button">클라우드 내용 쓰기</button><button class="secondary" id="useLocalBtn" type="button">이 기기 내용으로 덮어쓰기</button></div>
+    </section>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="pinModal"><div class="modal small"><div class="modal-head"><h2 id="pinModalTitle">비밀번호</h2><button class="close" data-close="pinModal">×</button></div><div class="modal-body"><div class="pin-title" id="pinStudentName">학생</div><div class="pin-sub">4자리 비밀번호를 입력하세요.</div><input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off"/><div class="pin-actions"><button class="secondary" data-close="pinModal">취소</button><button class="primary" id="pinConfirm">확인</button></div></div></div></div>
+
+<div class="modal-backdrop hidden" id="recordModal"><div class="modal"><div class="modal-head"><h2>오늘의 기록</h2><button class="close" data-close="recordModal">×</button></div><div class="modal-body" id="recordBody"></div></div></div>
+
+<div class="modal-backdrop hidden" id="successModal"><div class="modal small"><div class="modal-body success-card" id="successBody"></div></div></div>
+
+<div class="modal-backdrop hidden adventure-event-backdrop" id="adventureEventModal">
+  <div class="modal small adventure-event-modal" role="dialog" aria-modal="true" aria-labelledby="adventureEventTitle">
+    <div class="modal-body adventure-event-body">
+      <div class="adventure-event-icon" id="adventureEventIcon">✨</div>
+      <div class="adventure-event-kicker">ADVENTURE EVENT</div>
+      <h2 id="adventureEventTitle">길 위의 이벤트</h2>
+      <div class="adventure-event-text" id="adventureEventText"></div>
+      <div class="adventure-event-actions" id="adventureEventActions"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="teacherLockModal"><div class="modal small"><div class="modal-head"><h2>선생님 관리</h2><button class="close" data-close="teacherLockModal">×</button></div><div class="modal-body"><div class="pin-title">관리자 비밀번호</div><div class="pin-sub">학생 화면과 분리된 관리 영역입니다.</div><input id="teacherPinInput" class="pin-input" type="password" maxlength="40" autocomplete="current-password" placeholder=""/><div class="pin-actions"><button class="secondary" data-close="teacherLockModal">취소</button><button class="primary" id="teacherPinConfirm">들어가기</button></div></div></div></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
